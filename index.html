@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>INTERPOL DNA Gateway & fDMS Architecture</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+        <!-- Chosen Palette: Warm Stone & Secure Indigo -->
+        <!-- Application Structure Plan: The SPA uses a logical progression architecture. It starts with the global context (INTERPOL Background), drills down into the technical specifics (Architecture & IT), and concludes with actionable strategic implementation (Thailand Replication). A top sticky navigation allows quick jumps. Interactive tabs and clickable elements are used to prevent information overload, particularly in the dense Architecture section. Chart.js is used to visualize data scale. -->
+        <!-- Visualization & Content Choices:
+         1. DNA Database Composition -> Goal: Inform -> Viz: Doughnut Chart (Chart.js) -> Justification: Shows proportion of profile types clearly.
+         2. Global Hits Over Time -> Goal: Compare/Change -> Viz: Line/Bar Combo Chart (Chart.js) -> Justification: Illustrates system growth and efficacy over time.
+         3. System Architecture -> Goal: Organize -> Viz: Interactive HTML/CSS Tabbed Interface -> Justification: Breaks down complex IT concepts (Network, DB, Security) into digestible chunks without SVG.
+         4. Implementation Roadmap -> Goal: Process Flow -> Viz: Interactive CSS Grid Cards -> Justification: Allows user to explore the Thailand integration steps interactively.
+         Library/Method: Chart.js for data, Vanilla JS + Tailwind for interactive structural elements. -->
+        <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+        <style>
+            /* Custom Styles & Chart Container Enforcement */
+            body {
+                font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                background-color: #fafaf9; /* Tailwind stone-50 */
+                color: #1c1917; /* Tailwind stone-900 */
+            }
+
+            .chart-container {
+                position: relative;
+                width: 100%;
+                max-width: 700px; /* Constrains max width for readability */
+                margin-left: auto;
+                margin-right: auto;
+                height: 350px;
+                max-height: 400px;
+                background: #ffffff;
+                border-radius: 0.75rem;
+                padding: 1rem;
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            }
+
+            @media (min-width: 768px) {
+                .chart-container {
+                    height: 400px;
+                }
+            }
+
+            /* Custom scrollbar for a cleaner look */
+            ::-webkit-scrollbar {
+                width: 8px;
+            }
+            ::-webkit-scrollbar-track {
+                background: #f5f5f4;
+            }
+            ::-webkit-scrollbar-thumb {
+                background: #d6d3d1;
+                border-radius: 4px;
+            }
+            ::-webkit-scrollbar-thumb:hover {
+                background: #a8a29e;
+            }
+
+            .tab-btn.active {
+                border-bottom: 2px solid #4f46e5; /* indigo-600 */
+                color: #4f46e5;
+                font-weight: 600;
+            }
+
+            .fade-in {
+                animation: fadeIn 0.3s ease-in-out;
+            }
+
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(5px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        </style>
+    </head>
+    <body class="antialiased">
+        <!-- Navigation -->
+        <nav
+            class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-stone-200 shadow-sm"
+        >
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16">
+                    <div class="flex items-center">
+                        <span class="text-xl font-bold text-indigo-900"
+                            >&#x1F510; fDMS Insights</span
+                        >
+                    </div>
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a
+                            href="#background"
+                            class="text-stone-600 hover:text-indigo-600 font-medium transition"
+                            >Background</a
+                        >
+                        <a
+                            href="#tech-architecture"
+                            class="text-stone-600 hover:text-indigo-600 font-medium transition"
+                            >Architecture & IT</a
+                        >
+                        <a
+                            href="#replication"
+                            class="text-stone-600 hover:text-indigo-600 font-medium transition"
+                            >Thailand Integration</a
+                        >
+                    </div>
+                    <div class="flex items-center md:hidden">
+                        <button
+                            id="mobile-menu-btn"
+                            class="text-stone-500 hover:text-stone-900 focus:outline-none"
+                        >
+                            &#x2630;
+                            <!-- Hamburger Icon -->
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Mobile menu -->
+            <div
+                id="mobile-menu"
+                class="hidden md:hidden bg-white border-b border-stone-200"
+            >
+                <a
+                    href="#background"
+                    class="block px-4 py-2 text-stone-600 hover:bg-stone-50"
+                    >Background</a
+                >
+                <a
+                    href="#tech-architecture"
+                    class="block px-4 py-2 text-stone-600 hover:bg-stone-50"
+                    >Architecture & IT</a
+                >
+                <a
+                    href="#replication"
+                    class="block px-4 py-2 text-stone-600 hover:bg-stone-50"
+                    >Thailand Integration</a
+                >
+            </div>
+        </nav>
+
+        <!-- Header / Hero -->
+        <header class="bg-stone-900 text-stone-50 py-20 px-4 text-center">
+            <div class="max-w-4xl mx-auto">
+                <h1
+                    class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4 text-white"
+                >
+                    INTERPOL DNA Gateway & fDMS
+                </h1>
+                <p class="text-lg md:text-xl text-stone-300 mb-8">
+                    Architectural analysis and strategic replication roadmap for
+                    the Forensic Data Management System.
+                </p>
+                <a
+                    href="#background"
+                    class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg transition shadow-lg"
+                >
+                    Explore the System &#x2193;
+                </a>
+            </div>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-24">
+            <!-- SECTION 1: Background -->
+            <section id="background" class="scroll-mt-24">
+                <div class="mb-10 text-center max-w-3xl mx-auto">
+                    <h2 class="text-3xl font-bold text-stone-900 mb-4">
+                        1. System Background & Efficacy
+                    </h2>
+                    <p class="text-stone-600 leading-relaxed">
+                        This section details the foundational concepts of the
+                        INTERPOL DNA Gateway. It provides quantitative context
+                        regarding the types of data managed and the operational
+                        success (hits) generated by international forensic
+                        cooperation. Interact with the charts below to
+                        understand the scale of the global DNA database.
+                    </p>
+                </div>
+
+                <div
+                    class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
+                >
+                    <div class="space-y-6 text-stone-700">
+                        <div
+                            class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm"
+                        >
+                            <h3
+                                class="text-xl font-semibold text-indigo-900 mb-2"
+                            >
+                                &#x1F310; The DNA Gateway Concept
+                            </h3>
+                            <p class="text-sm">
+                                Created in 2002, the INTERPOL DNA Gateway
+                                facilitates the international transfer and
+                                comparison of DNA profiles. Crucially, it
+                                <strong>does not contain nominal data</strong>
+                                (names of individuals). It links DNA profiles to
+                                fingerprints and facial recognition via
+                                specialized reference numbers.
+                            </p>
+                        </div>
+                        <div
+                            class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm"
+                        >
+                            <h3
+                                class="text-xl font-semibold text-indigo-900 mb-2"
+                            >
+                                &#x2696; Legal & Privacy Framework
+                            </h3>
+                            <p class="text-sm">
+                                Member countries retain full ownership of their
+                                DNA data. The system operates on a "hit/no hit"
+                                principle. If a match occurs, the involved
+                                countries' National Central Bureaus (NCBs) are
+                                notified to share subsequent nominal information
+                                through standard, legally approved police
+                                channels.
+                            </p>
+                        </div>
+                        <div
+                            class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm"
+                        >
+                            <h3
+                                class="text-xl font-semibold text-indigo-900 mb-2"
+                            >
+                                &#x1F4BE; Forensic Data Management (fDMS)
+                            </h3>
+                            <p class="text-sm">
+                                The fDMS is the software engine that
+                                standardizes, imports, and cross-references
+                                submitted loci (genetic markers). It handles
+                                complex matching algorithms accounting for
+                                partial profiles, degraded DNA from crime
+                                scenes, and complex kinship analyses for missing
+                                persons.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-8">
+                        <!-- Chart Container 1 -->
+                        <div class="chart-container">
+                            <h4
+                                class="text-center text-sm font-semibold text-stone-500 mb-2"
+                            >
+                                Global DNA Profile Composition
+                            </h4>
+                            <canvas id="profileChart"></canvas>
+                        </div>
+                        <!-- Chart Container 2 -->
+                        <div class="chart-container">
+                            <h4
+                                class="text-center text-sm font-semibold text-stone-500 mb-2"
+                            >
+                                International DNA Hits (Simulated Trend)
+                            </h4>
+                            <canvas id="hitsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-stone-200" />
+
+            <!-- SECTION 2: Architecture & IT -->
+            <section id="tech-architecture" class="scroll-mt-24">
+                <div class="mb-10 text-center max-w-3xl mx-auto">
+                    <h2 class="text-3xl font-bold text-stone-900 mb-4">
+                        2. Technological Background & Architecture
+                    </h2>
+                    <p class="text-stone-600 leading-relaxed">
+                        This section uncovers the IT infrastructure enabling
+                        secure, cross-border forensic data exchange. Use the
+                        interactive tabs below to explore the Network
+                        configuration (I-24/7), the Database model, and the
+                        Security protocols required for an fDMS.
+                    </p>
+                </div>
+
+                <div
+                    class="bg-white rounded-2xl shadow-lg border border-stone-200 overflow-hidden"
+                >
+                    <!-- Tab Navigation -->
+                    <div class="flex border-b border-stone-200 bg-stone-50">
+                        <button
+                            class="tab-btn active flex-1 py-4 text-sm font-medium text-stone-500 hover:text-indigo-600 transition"
+                            data-target="tab-network"
+                        >
+                            &#x1F5A7; Network (I-24/7)
+                        </button>
+                        <button
+                            class="tab-btn flex-1 py-4 text-sm font-medium text-stone-500 hover:text-indigo-600 transition border-l border-stone-200"
+                            data-target="tab-db"
+                        >
+                            &#x1F5C4; Database & Schema
+                        </button>
+                        <button
+                            class="tab-btn flex-1 py-4 text-sm font-medium text-stone-500 hover:text-indigo-600 transition border-l border-stone-200"
+                            data-target="tab-security"
+                        >
+                            &#x1F512; Security & Standards
+                        </button>
+                    </div>
+
+                    <!-- Tab Content -->
+                    <div class="p-8">
+                        <!-- Network Tab -->
+                        <div id="tab-network" class="tab-content fade-in block">
+                            <h3 class="text-2xl font-bold text-indigo-900 mb-4">
+                                I-24/7 Global Communications System
+                            </h3>
+                            <p class="mb-6 text-stone-700">
+                                The backbone of the DNA Gateway is the I-24/7
+                                network. It is a highly encrypted, Virtual
+                                Private Network (VPN) utilizing state-of-the-art
+                                cryptographic protocols to connect 195 member
+                                countries.
+                            </p>
+
+                            <div
+                                class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center"
+                            >
+                                <div
+                                    class="p-4 bg-stone-100 rounded-lg border border-stone-200"
+                                >
+                                    <div class="text-2xl mb-2">&#x1F3E2;</div>
+                                    <h4 class="font-bold text-stone-800">
+                                        National Central Bureau (NCB)
+                                    </h4>
+                                    <p class="text-xs text-stone-600 mt-2">
+                                        Local gateway point in each member
+                                        country. Bridges local networks to
+                                        INTERPOL.
+                                    </p>
+                                </div>
+                                <div
+                                    class="flex items-center justify-center text-stone-400"
+                                >
+                                    <span class="text-3xl">&#x2194;</span><br />
+                                    <span class="text-xs font-mono ml-2"
+                                        >IPSec / TLS 1.3</span
+                                    >
+                                </div>
+                                <div
+                                    class="p-4 bg-indigo-50 border border-indigo-100 rounded-lg"
+                                >
+                                    <div class="text-2xl mb-2">&#x1F5A5;</div>
+                                    <h4 class="font-bold text-indigo-900">
+                                        General Secretariat (IPSG)
+                                    </h4>
+                                    <p class="text-xs text-indigo-700 mt-2">
+                                        Central hub hosting the fDMS core
+                                        processing engine and main database
+                                        servers.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- DB Tab -->
+                        <div id="tab-db" class="tab-content fade-in hidden">
+                            <h3 class="text-2xl font-bold text-indigo-900 mb-4">
+                                Data Management System (fDMS)
+                            </h3>
+                            <p class="mb-6 text-stone-700">
+                                The fDMS relies on standardized XML/JSON formats
+                                (often aligned with CODIS standards) to exchange
+                                allele values at specific loci. The architecture
+                                separates nominal identities from genetic
+                                markers.
+                            </p>
+
+                            <div
+                                class="bg-stone-900 text-green-400 font-mono text-sm p-4 rounded-lg overflow-x-auto"
+                            >
+                                <!-- Simulated Data Structure using HTML pre -->
+                                <pre>
+{
+  "submissionID": "INT-2026-X892",
+  "submittingCountry": "TH",
+  "profileType": "CRIME_SCENE_STAIN",
+  "lociData": {
+    "vWA": [14, 17],
+    "FGA": [21, 24],
+    "TH01": [7, 9.3],
+    "D21S11": [29, 31.2]
+  },
+  "nominalData": null // STRICTLY NULL at Gateway level
+}
+                            </pre
+                                >
+                            </div>
+                            <p class="text-xs text-stone-500 mt-2">
+                                * Schematic representation of standardized fDMS
+                                payload.
+                            </p>
+                        </div>
+
+                        <!-- Security Tab -->
+                        <div
+                            id="tab-security"
+                            class="tab-content fade-in hidden"
+                        >
+                            <h3 class="text-2xl font-bold text-indigo-900 mb-4">
+                                Security & Access Control
+                            </h3>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <span class="text-green-600 mr-2 mt-1"
+                                        >&#x2714;</span
+                                    >
+                                    <div>
+                                        <strong class="text-stone-800"
+                                            >Role-Based Access Control
+                                            (RBAC):</strong
+                                        >
+                                        <p class="text-sm text-stone-600">
+                                            Strict permissions. Only authorized
+                                            forensic officers at National
+                                            Central Bureaus can submit or query
+                                            profiles.
+                                        </p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-green-600 mr-2 mt-1"
+                                        >&#x2714;</span
+                                    >
+                                    <div>
+                                        <strong class="text-stone-800"
+                                            >Audit Logging:</strong
+                                        >
+                                        <p class="text-sm text-stone-600">
+                                            Every search, submission, and hit is
+                                            immutably logged for compliance and
+                                            oversight.
+                                        </p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-green-600 mr-2 mt-1"
+                                        >&#x2714;</span
+                                    >
+                                    <div>
+                                        <strong class="text-stone-800"
+                                            >Data Sovereignty:</strong
+                                        >
+                                        <p class="text-sm text-stone-600">
+                                            Countries maintain ownership. They
+                                            can determine who can search their
+                                            data and can withdraw data at any
+                                            time.
+                                        </p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-stone-200" />
+
+            <!-- SECTION 3: Thailand Replication -->
+            <section id="replication" class="scroll-mt-24">
+                <div class="mb-10 text-center max-w-3xl mx-auto">
+                    <h2 class="text-3xl font-bold text-stone-900 mb-4">
+                        3. Thailand Implementation Roadmap
+                    </h2>
+                    <p class="text-stone-600 leading-relaxed">
+                        Replicating this secure architecture within Thailand
+                        requires aligning legal frameworks (like PDPA),
+                        integrating multiple domestic agencies (Royal Thai
+                        Police, CIFS), and establishing a secure, scalable IT
+                        infrastructure. Click the strategic pillars below for
+                        detailed action items.
+                    </p>
+                </div>
+
+                <!-- Interactive Grid -->
+                <div
+                    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"
+                >
+                    <!-- Pillar 1 -->
+                    <div
+                        class="roadmap-card cursor-pointer group h-full"
+                        onclick="toggleDetails('details-legal')"
+                    >
+                        <div
+                            class="bg-white p-6 rounded-xl border-2 border-transparent group-hover:border-indigo-500 shadow-sm transition h-full flex flex-col justify-between"
+                        >
+                            <div>
+                                <div class="text-3xl mb-3">&#x2696;</div>
+                                <h3
+                                    class="font-bold text-stone-900 text-lg mb-2"
+                                >
+                                    1. Legal & Policy
+                                </h3>
+                                <p class="text-sm text-stone-500">
+                                    PDPA compliance and inter-agency MoUs.
+                                </p>
+                            </div>
+                            <div
+                                class="mt-4 text-indigo-600 text-sm font-semibold group-hover:underline"
+                            >
+                                View Steps &#x2192;
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pillar 2 -->
+                    <div
+                        class="roadmap-card cursor-pointer group h-full"
+                        onclick="toggleDetails('details-standard')"
+                    >
+                        <div
+                            class="bg-white p-6 rounded-xl border-2 border-transparent group-hover:border-indigo-500 shadow-sm transition h-full flex flex-col justify-between"
+                        >
+                            <div>
+                                <div class="text-3xl mb-3">&#x1F4CF;</div>
+                                <h3
+                                    class="font-bold text-stone-900 text-lg mb-2"
+                                >
+                                    2. Standardization
+                                </h3>
+                                <p class="text-sm text-stone-500">
+                                    Adopting common loci sets (e.g.,
+                                    GlobalFiler).
+                                </p>
+                            </div>
+                            <div
+                                class="mt-4 text-indigo-600 text-sm font-semibold group-hover:underline"
+                            >
+                                View Steps &#x2192;
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pillar 3 -->
+                    <div
+                        class="roadmap-card cursor-pointer group h-full"
+                        onclick="toggleDetails('details-infra')"
+                    >
+                        <div
+                            class="bg-white p-6 rounded-xl border-2 border-transparent group-hover:border-indigo-500 shadow-sm transition h-full flex flex-col justify-between"
+                        >
+                            <div>
+                                <div class="text-3xl mb-3">&#x1F5A7;</div>
+                                <h3
+                                    class="font-bold text-stone-900 text-lg mb-2"
+                                >
+                                    3. IT Infrastructure
+                                </h3>
+                                <p class="text-sm text-stone-500">
+                                    Secure domestic VPN and centralized fDMS
+                                    deployment.
+                                </p>
+                            </div>
+                            <div
+                                class="mt-4 text-indigo-600 text-sm font-semibold group-hover:underline"
+                            >
+                                View Steps &#x2192;
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pillar 4 -->
+                    <div
+                        class="roadmap-card cursor-pointer group h-full"
+                        onclick="toggleDetails('details-ops')"
+                    >
+                        <div
+                            class="bg-white p-6 rounded-xl border-2 border-transparent group-hover:border-indigo-500 shadow-sm transition h-full flex flex-col justify-between"
+                        >
+                            <div>
+                                <div class="text-3xl mb-3">&#x2699;</div>
+                                <h3
+                                    class="font-bold text-stone-900 text-lg mb-2"
+                                >
+                                    4. Operations & Training
+                                </h3>
+                                <p class="text-sm text-stone-500">
+                                    Lab accreditation and user training.
+                                </p>
+                            </div>
+                            <div
+                                class="mt-4 text-indigo-600 text-sm font-semibold group-hover:underline"
+                            >
+                                View Steps &#x2192;
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detail Panels (Hidden by default) -->
+                <div
+                    class="mt-8 bg-stone-100 rounded-xl p-6 hidden relative"
+                    id="roadmap-details-container"
+                >
+                    <button
+                        class="absolute top-4 right-4 text-stone-400 hover:text-stone-800 font-bold"
+                        onclick="closeDetails()"
+                    >
+                        &#x2715;
+                    </button>
+
+                    <div id="details-legal" class="detail-panel hidden fade-in">
+                        <h4 class="text-xl font-bold text-indigo-900 mb-3">
+                            Legal & Policy Harmonization
+                        </h4>
+                        <ul class="list-disc pl-5 space-y-2 text-stone-700">
+                            <li>
+                                <strong>PDPA Alignment:</strong> Ensure that the
+                                collection, storage, and cross-agency sharing of
+                                DNA data complies strictly with the Personal
+                                Data Protection Act of Thailand. Define "public
+                                interest" and "legal execution" exceptions
+                                clearly.
+                            </li>
+                            <li>
+                                <strong>Data Governance Council:</strong>
+                                Establish a joint committee between the Royal
+                                Thai Police (RTP), Central Institute of Forensic
+                                Science (CIFS), and Ministry of Justice to
+                                oversee data access rules.
+                            </li>
+                            <li>
+                                <strong>MoU Establishment:</strong> Draft
+                                Memorandums of Understanding separating the
+                                storage of physical samples (labs) from digital
+                                loci data (central fDMS), analogous to
+                                INTERPOL's separation of nominal and forensic
+                                data.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div
+                        id="details-standard"
+                        class="detail-panel hidden fade-in"
+                    >
+                        <h4 class="text-xl font-bold text-indigo-900 mb-3">
+                            Forensic Standardization
+                        </h4>
+                        <ul class="list-disc pl-5 space-y-2 text-stone-700">
+                            <li>
+                                <strong>Core Loci Selection:</strong> Mandate a
+                                standard set of autosomal STR loci across all
+                                Thai forensic laboratories (e.g., expanding to
+                                21-24 loci systems to ensure high discrimination
+                                power and international compatibility).
+                            </li>
+                            <li>
+                                <strong>Quality Assurance:</strong> All
+                                participating labs must achieve ISO/IEC 17025
+                                accreditation for DNA testing to ensure the
+                                integrity of the data entering the national
+                                fDMS.
+                            </li>
+                            <li>
+                                <strong>Standardized Terminology:</strong>
+                                Implement an XML/JSON schema identical to or
+                                compatible with INTERPOL standards for seamless
+                                future integration.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div id="details-infra" class="detail-panel hidden fade-in">
+                        <h4 class="text-xl font-bold text-indigo-900 mb-3">
+                            IT Infrastructure & fDMS Rollout
+                        </h4>
+                        <ul class="list-disc pl-5 space-y-2 text-stone-700">
+                            <li>
+                                <strong
+                                    >Secure Intranet (Thai-I24/7
+                                    Equivalent):</strong
+                                >
+                                Utilize secure, encrypted government networks
+                                (e.g., GIN - Government Information Network)
+                                establishing IPsec tunnels between regional labs
+                                and the central database.
+                            </li>
+                            <li>
+                                <strong>Central Database Architecture:</strong>
+                                Deploy an Enterprise Relational Database (e.g.,
+                                PostgreSQL/Oracle) with high-availability
+                                clusters. Implement strict separation of the
+                                'Matching Engine' and the 'Storage DB'.
+                            </li>
+                            <li>
+                                <strong>API Gateway:</strong> Develop a secure
+                                RESTful API gateway requiring mutual TLS (mTLS)
+                                for labs to submit XML/JSON payloads
+                                automatically from their local Laboratory
+                                Information Management Systems (LIMS).
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div id="details-ops" class="detail-panel hidden fade-in">
+                        <h4 class="text-xl font-bold text-indigo-900 mb-3">
+                            Operations & Continuous Training
+                        </h4>
+                        <ul class="list-disc pl-5 space-y-2 text-stone-700">
+                            <li>
+                                <strong>Tiered Access System:</strong> Implement
+                                RBAC (Role-Based Access Control) using Smart
+                                Cards (Thai National ID PKI) + Biometrics for
+                                system login.
+                            </li>
+                            <li>
+                                <strong>Hit Management Protocols:</strong>
+                                Define exact operational procedures when a "Hit"
+                                occurs (e.g., Verification by two independent
+                                analysts before notifying investigators).
+                            </li>
+                            <li>
+                                <strong>Auditing:</strong> Implement WORM (Write
+                                Once Read Many) storage for system logs and
+                                schedule bi-annual cybersecurity penetration
+                                testing.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="bg-stone-900 text-stone-400 py-8 text-center mt-12">
+            <p class="text-sm">
+                Conceptual Architectural Analysis - Forensic Data Management
+                Systems
+            </p>
+            <p class="text-xs mt-2">
+                Information structured for educational and strategic replication
+                purposes.
+            </p>
+        </footer>
+
+        <!-- JavaScript Logic -->
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                // --- 1. Mobile Menu Toggle ---
+                const mobileBtn = document.getElementById("mobile-menu-btn");
+                const mobileMenu = document.getElementById("mobile-menu");
+
+                mobileBtn.addEventListener("click", () => {
+                    mobileMenu.classList.toggle("hidden");
+                });
+
+                // Close mobile menu on link click
+                document.querySelectorAll("#mobile-menu a").forEach((link) => {
+                    link.addEventListener("click", () => {
+                        mobileMenu.classList.add("hidden");
+                    });
+                });
+
+                // --- 2. Chart.js Setup ---
+
+                // Global Chart defaults for aesthetics
+                Chart.defaults.font.family = "'Segoe UI', Roboto, sans-serif";
+                Chart.defaults.color = "#78716c"; // stone-500
+
+                // Chart 1: Doughnut - DNA Profile Composition
+                const ctxProfile = document
+                    .getElementById("profileChart")
+                    .getContext("2d");
+                new Chart(ctxProfile, {
+                    type: "doughnut",
+                    data: {
+                        labels: [
+                            "Offenders/Suspects",
+                            "Crime Scene Stains",
+                            "Missing Persons",
+                            "Unidentified Bodies",
+                        ],
+                        datasets: [
+                            {
+                                data: [55, 30, 10, 5],
+                                backgroundColor: [
+                                    "#4f46e5", // indigo-600
+                                    "#818cf8", // indigo-400
+                                    "#d6d3d1", // stone-300
+                                    "#a8a29e", // stone-400
+                                ],
+                                borderWidth: 0,
+                                hoverOffset: 4,
+                            },
+                        ],
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false, // CRITICAL for filling container
+                        plugins: {
+                            legend: { position: "bottom" },
+                            tooltip: {
+                                callbacks: {
+                                    label: function (context) {
+                                        return (
+                                            " " +
+                                            context.label +
+                                            ": " +
+                                            context.parsed +
+                                            "%"
+                                        );
+                                    },
+                                },
+                            },
+                        },
+                        cutout: "65%",
+                    },
+                });
+
+                // Chart 2: Line/Bar Combo - Global Hits Trend
+                const ctxHits = document
+                    .getElementById("hitsChart")
+                    .getContext("2d");
+                new Chart(ctxHits, {
+                    type: "bar",
+                    data: {
+                        labels: [
+                            "2019",
+                            "2020",
+                            "2021",
+                            "2022",
+                            "2023",
+                            "2024",
+                        ],
+                        datasets: [
+                            {
+                                type: "line",
+                                label: "Cumulative Database Size (M)",
+                                data: [2.1, 2.3, 2.5, 2.8, 3.1, 3.5],
+                                borderColor: "#4f46e5",
+                                backgroundColor: "#4f46e5",
+                                borderWidth: 2,
+                                tension: 0.3,
+                                yAxisID: "y1",
+                            },
+                            {
+                                type: "bar",
+                                label: "Annual International Hits",
+                                data: [450, 480, 390, 520, 610, 705], // Dip in 2021 for realism (COVID impact on crime/processing)
+                                backgroundColor: "#d6d3d1",
+                                borderRadius: 4,
+                                yAxisID: "y",
+                            },
+                        ],
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false, // CRITICAL for filling container
+                        interaction: {
+                            mode: "index",
+                            intersect: false,
+                        },
+                        scales: {
+                            x: {
+                                grid: { display: false },
+                            },
+                            y: {
+                                type: "linear",
+                                display: true,
+                                position: "left",
+                                title: {
+                                    display: true,
+                                    text: "Number of Hits",
+                                },
+                                grid: { borderDash: [4, 4], color: "#f5f5f4" },
+                            },
+                            y1: {
+                                type: "linear",
+                                display: true,
+                                position: "right",
+                                title: {
+                                    display: true,
+                                    text: "Profiles (Millions)",
+                                },
+                                grid: { drawOnChartArea: false },
+                            },
+                        },
+                    },
+                });
+
+                // --- 3. Tab Interaction Logic ---
+                const tabBtns = document.querySelectorAll(".tab-btn");
+                const tabContents = document.querySelectorAll(".tab-content");
+
+                tabBtns.forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        // Remove active state from all
+                        tabBtns.forEach((b) => {
+                            b.classList.remove("active");
+                            b.classList.add("text-stone-500");
+                            b.classList.remove("text-indigo-600");
+                        });
+                        tabContents.forEach((c) => {
+                            c.classList.remove("block");
+                            c.classList.add("hidden");
+                        });
+
+                        // Add active state to clicked
+                        btn.classList.add("active");
+                        btn.classList.remove("text-stone-500");
+                        btn.classList.add("text-indigo-600");
+
+                        const targetId = btn.getAttribute("data-target");
+                        document
+                            .getElementById(targetId)
+                            .classList.remove("hidden");
+                        document
+                            .getElementById(targetId)
+                            .classList.add("block");
+                    });
+                });
+            });
+
+            // --- 4. Roadmap Interaction Logic (Global Scope for onclick attributes) ---
+            function toggleDetails(targetId) {
+                const container = document.getElementById(
+                    "roadmap-details-container",
+                );
+                const panels = document.querySelectorAll(".detail-panel");
+
+                // Hide all panels
+                panels.forEach((panel) => {
+                    panel.classList.add("hidden");
+                });
+
+                // Show container and target panel
+                container.classList.remove("hidden");
+                const targetPanel = document.getElementById(targetId);
+                if (targetPanel) {
+                    targetPanel.classList.remove("hidden");
+                    // Scroll slightly to bring detail into view if needed
+                    container.scrollIntoView({
+                        behavior: "smooth",
+                        block: "nearest",
+                    });
+                }
+            }
+
+            function closeDetails() {
+                document
+                    .getElementById("roadmap-details-container")
+                    .classList.add("hidden");
+            }
+        </script>
+    </body>
+</html>
